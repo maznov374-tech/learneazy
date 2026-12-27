@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnEazy — бесплатное обучение</title>
+  <meta name="description" content="LearnEazy — бесплатная образовательная платформа: математика, русский язык, английский, окружающий мир и логика. Уроки, задания, звёзды и достижения.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="logo" href="#/" aria-label="LearnEazy — на главную">🎓 <span>Learn<em>Eazy</em></span></a>
+    <div class="topbar-right">
+      <div class="hud">
+        <a class="hud-pill hud-grade" href="#/" title="Выбранный класс — сменить можно на главной">🎒 <b id="hud-grade">1 класс</b></a>
+        <div class="hud-pill" title="Опыт"><span>⚡</span><b id="hud-xp">0 XP</b></div>
+        <div class="hud-pill" title="Серия занятий"><span>🔥</span><b id="hud-streak">0</b></div>
+        <div class="hud-level" title="Уровень">Ур. <b id="hud-level">1</b></div>
+      </div>
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <p><b>LearnEazy</b> — бесплатное обучение без рекламы, подписок и ограничений.</p>
+    <p>Прогресс сохраняется в браузере, а с аккаунтом — ещё и на сервере.</p>
+  </footer>
+
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" id="auth-close" type="button" aria-label="Закрыть">✕</button>
+      <div class="auth-logo">🎓 <span>Learn<em>Eazy</em></span></div>
+      <h2 id="auth-title">Вход в аккаунт</h2>
+      <p class="modal-sub" id="auth-sub">Войди, чтобы прогресс сохранялся на сервере и был доступен с любого устройства.</p>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-mode="login" type="button" role="tab">Вход</button>
+        <button class="auth-tab" data-mode="register" type="button" role="tab">Регистрация</button>
+      </div>
+      <form class="auth-form" id="auth-form" novalidate>
+        <label class="field" id="f-login">
+          <span>Логин или email</span>
+          <input id="in-login" type="text" autocomplete="username" maxlength="100" placeholder="Например, uchenik или name@mail.ru">
+        </label>
+        <label class="field" id="f-username" hidden>
+          <span>Логин</span>
+          <input id="in-username" type="text" autocomplete="username" maxlength="20" placeholder="От 3 до 20 символов: буквы, цифры, _">
+        </label>
+        <label class="field" id="f-email" hidden>
+          <span>Email</span>
+          <input id="in-email" type="email" autocomplete="email" maxlength="100" placeholder="name@mail.ru">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="in-password" type="password" autocomplete="current-password" maxlength="100" placeholder="Минимум 6 символов">
+        </label>
+        <div class="auth-error" id="auth-error" role="alert"></div>
+        <button class="btn primary big auth-submit" id="auth-submit" type="submit">Войти</button>
+      </form>
+      <p class="auth-note">Аккаунт бесплатный. Пароль хранится в зашифрованном виде, почта никуда не отправляется.</p>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="fx" aria-hidden="true"></div>
+  <script src="data/core.js"></script>
+  <script src="data/math.js"></script>
+  <script src="data/russian.js"></script>
+  <script src="data/english.js"></script>
+  <script src="data/world.js"></script>
+  <script src="data/logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
